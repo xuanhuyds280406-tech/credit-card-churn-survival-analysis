@@ -1,0 +1,26 @@
+File này là gì: File metadata mô tả phiên bản và kỳ vọng của mô hình Survival chính.
+Công dụng: Ghi thông tin run_id, mốc thời gian huấn luyện, quy ước entry_time/left-truncation và feature đầu vào.
+Vì sao cần nó: Chống nạp nhầm model cũ, lệch cột dữ liệu hoặc sai ngữ cảnh tenure khi chạy/deploy/audit.
+Nội dung bên trong: Các trường JSON như run_id, model_type, max_tenure_train, entry_time_rule,
+expected_features, feature_hash và metric đánh giá (ví dụ C-index).
+
+
+
+Đúng, ý chính là vậy. Mô hình thường vẫn chạy khi bạn truyền vào đúng số cột, 
+kể cả khi cột đó là một biến khác, nên lỗi này không tự lộ ra mà phải chủ động so sánh.
+
+So cái gì với cái gì: danh sách cột mà bộ tiền xử lý xuất ra (theo đúng thứ tự) với danh sách cột
+mà RSF đã được huấn luyện (ghi trong metadata). Hai danh sách này phải giống hệt nhau, 
+cả tên lẫn thứ tự, vì mô hình đọc theo vị trí của cột.
+
+
+
+Có hai điều nên nhớ thêm:
+
+Danh sách giống nhau vẫn chưa chắc là cùng một đợt huấn luyện. Nếu bộ tiền xử lý được fit lại thì 
+tên cột không đổi nhưng các tham số thang đo thì đổi. Phép so sánh danh sách không bắt được 
+trường hợp này, nên mới có mã định danh đợt huấn luyện (training_run_id) ở hai file.
+
+Kiểm tra khớp chỉ là một việc của metadata. Nó còn lưu hai giới hạn 12 và 56, các ngưỡng nhãn rủi 
+ro, phiên bản thư viện và các chỉ số của mô hình, nhưng việc kiểm tra khớp là lợi ích có giá trị 
+nhất vì nó chặn được loại lỗi im lặng.

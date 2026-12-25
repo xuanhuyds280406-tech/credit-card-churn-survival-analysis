@@ -1,0 +1,38 @@
+@'
+# Virtual environments & caches
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+
+# Model artifacts & heavy binaries
+Artifacts/*.joblib
+Artifacts/*.pkl
+Artifacts/*.h5
+Artifacts/*.pt
+Artifacts/*.onnx
+!Artifacts/survival_metadata.json
+
+# Secrets & local configs
+.env
+.env.*
+!.env.example
+secrets/
+*.pem
+*.key
+
+
+# OS & IDE
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+'@ | Set-Content -Path .gitignore -Encoding UTF8

@@ -1,0 +1,5 @@
+File này là gì: File cấu hình vận hành cho luồng suy luận end-to-end.
+Công dụng: Chuẩn hóa đường dẫn artifact, horizon mặc định, cờ require_clientnum và hành vi kiểm tra.
+Vì sao cần nó: Tránh hardcode tham số rải rác giữa local, batch job và Docker container.
+Nội dung bên trong: Các trường JSON như artifacts (đường dẫn pipeline/model/metadata), default_horizon_months,
+require_clientnum, strict_horizon và tùy chọn đường dẫn CSV đối chiếu offline (nếu có).

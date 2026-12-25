@@ -1,0 +1,10 @@
+{
+  "config_version": "us_card_v1",
+  "market": "US",
+  "interchange_rate": 0.018,
+  "annual_interest_margin": 0.15,
+  "months_per_year": 12.0,
+  "max_tenure_train": 56,
+  "default_horizons": [3, 6, 9, 12],
+  "notes": "Net interest margin estimate; excludes annual/maintenance fees and credit default/principal write-off."
+}
