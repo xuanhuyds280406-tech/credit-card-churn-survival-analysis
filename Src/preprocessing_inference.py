@@ -1,7 +1,35 @@
-'''
-File này là gì: Module tiền xử lý cho giai đoạn suy luận (inference).
-Công dụng: Nhận dữ liệu mới và pipeline đã fit sẵn để biến đổi đầu vào cho mô hình Survival.
-Vì sao cần nó: Ngăn việc gọi nhầm .fit() trên dữ liệu mới gây rò rỉ dữ liệu hoặc lệch phân phối so với lúc train.
-Nội dung bên trong: Hàm transform_for_inference(df, pipeline) gọi .transform(), giữ căn chỉnh với CLIENTNUM
-và xử lý gọn các cột/index trước khi đưa vào survival_inference.py.
-'''
+from __future__ import annotations
+
+from pathlib import Path
+from typing import Any, Mapping
+import pandas as pd
+
+from io_artifacts import DEFAULT_PREPROCESSING_PATH, load_preprocessing_bundle
+
+
+def preprocess_inference(
+    df: pd.DataFrame,
+    bundle: Mapping[str, Any] | None = None,
+    *,
+    path: Path | str = DEFAULT_PREPROCESSING_PATH,
+    use_cache: bool = False,
+) -> pd.DataFrame:
+    '''
+    Check whether the number of variables is enough or not and then preprocess
+    '''
+    
+    prep_bundle = bundle if bundle is not None else load_preprocessing_bundle(path, use_cache=use_cache)
+
+    required_cols = list(prep_bundle["input_features"])
+    missing = [col for col in required_cols if col not in df.columns]
+    if missing:
+        raise ValueError(f"Missing required input features: {missing}")
+
+    preprocessor = prep_bundle["preprocessor"]
+    transformed = preprocessor.transform(df[required_cols])
+
+    if isinstance(transformed, pd.DataFrame):
+        return transformed.copy()
+
+    cols = list(getattr(preprocessor, "feature_names_in_", required_cols))
+    return pd.DataFrame(transformed, columns=cols, index=df.index)
