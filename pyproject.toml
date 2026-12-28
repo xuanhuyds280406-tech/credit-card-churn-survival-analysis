@@ -1,5 +1,2 @@
-# File này là gì: File cấu hình YAML cho pipeline/môi trường chạy của dự án.
-# Công dụng: Gom các thiết lập cấp dự án (đường dẫn, runtime, logging, hoặc deploy) theo dạng dễ đọc.
-# Vì sao cần nó: Dễ review diff khi chỉnh cấu hình và đồng bộ tham số giữa các môi trường.
-# Nội dung bên trong: Các block cấu hình như paths, survival_runtime, app_settings hoặc env vars
-# (không chứa secret/API key plaintext).
+[tool.pytest.ini_options]
+pythonpath = ["Src"]
