@@ -1,26 +1,45 @@
-File này là gì: File metadata mô tả phiên bản và kỳ vọng của mô hình Survival chính.
-Công dụng: Ghi thông tin run_id, mốc thời gian huấn luyện, quy ước entry_time/left-truncation và feature đầu vào.
-Vì sao cần nó: Chống nạp nhầm model cũ, lệch cột dữ liệu hoặc sai ngữ cảnh tenure khi chạy/deploy/audit.
-Nội dung bên trong: Các trường JSON như run_id, model_type, max_tenure_train, entry_time_rule,
-expected_features, feature_hash và metric đánh giá (ví dụ C-index).
-
-
-
-Đúng, ý chính là vậy. Mô hình thường vẫn chạy khi bạn truyền vào đúng số cột, 
-kể cả khi cột đó là một biến khác, nên lỗi này không tự lộ ra mà phải chủ động so sánh.
-
-So cái gì với cái gì: danh sách cột mà bộ tiền xử lý xuất ra (theo đúng thứ tự) với danh sách cột
-mà RSF đã được huấn luyện (ghi trong metadata). Hai danh sách này phải giống hệt nhau, 
-cả tên lẫn thứ tự, vì mô hình đọc theo vị trí của cột.
-
-
-
-Có hai điều nên nhớ thêm:
-
-Danh sách giống nhau vẫn chưa chắc là cùng một đợt huấn luyện. Nếu bộ tiền xử lý được fit lại thì 
-tên cột không đổi nhưng các tham số thang đo thì đổi. Phép so sánh danh sách không bắt được 
-trường hợp này, nên mới có mã định danh đợt huấn luyện (training_run_id) ở hai file.
-
-Kiểm tra khớp chỉ là một việc của metadata. Nó còn lưu hai giới hạn 12 và 56, các ngưỡng nhãn rủi 
-ro, phiên bản thư viện và các chỉ số của mô hình, nhưng việc kiểm tra khớp là lợi ích có giá trị 
-nhất vì nó chặn được loại lỗi im lặng.
+{
+  "training_run_id": "20261230_143545",
+  "trained_at": "2026-12-30T14:35:45",
+  "model_type": "DT-LGBM",
+  "calibration_method": "raw",
+  "entry_time": 12,
+  "max_tenure_train": 56,
+  "entry_time_rule": "Left truncation: every customer is observed from entry_time; require months_on_book >= entry_time and months_on_book + horizon <= max_tenure_train",
+  "horizons": [
+    3,
+    6,
+    9,
+    12
+  ],
+  "expected_features": [
+    "Credit_Limit",
+    "Total_Revolving_Bal",
+    "Total_Amt_Chng_Q4_Q1",
+    "Total_Trans_Amt",
+    "Total_Trans_Ct",
+    "Total_Ct_Chng_Q4_Q1",
+    "Total_Relationship_Count",
+    "Dependent_count",
+    "Contacts_Count_12_mon"
+  ],
+  "feature_hash": "828c9a90c25ca1d1669fa82d9ca720a6bfac51e4665d94de884ab5a3292da7dc",
+  "risk_thresholds": null,
+  "metrics": {
+    "cv_c_index": 0.9209,
+    "cv_ibs": 0.052,
+    "test_c_index": 0.9285,
+    "test_mean_auc": 0.9225,
+    "test_ibs": 0.0624,
+    "test_ibs_kaplan_meier": 0.1127
+  },
+  "library_versions": {
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.7.2",
+    "scikit-survival": "0.25.0",
+    "lightgbm": "4.7.0",
+    "lifelines": "0.30.0",
+    "joblib": "1.6.0"
+  }
+}
