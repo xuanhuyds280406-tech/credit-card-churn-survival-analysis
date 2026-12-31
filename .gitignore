@@ -36,3 +36,6 @@ Thumbs.db
 !.vscode/settings.json
 !.vscode/tasks.json
 '@ | Set-Content -Path .gitignore -Encoding UTF8
+
+#API KEY
+.env
